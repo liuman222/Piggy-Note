@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}栏目：{{ category.name }} - CMS 原型{% endblock %}
+
+{% block content %}
+<h2>栏目：{{ category.name }}</h2>
+<ul class="list">
+	{% for item in items %}
+	<li>
+		<a href="{% url 'item_detail' slug=item.slug %}">{{ item.title }}</a>
+		<small class="muted"> | 发布：{{ item.published_at|date:"Y-m-d H:i" }}</small>
+	</li>
+	{% empty %}
+	<li>暂无文章</li>
+	{% endfor %}
+</ul>
+{% endblock %}
