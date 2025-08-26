@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title }} - CMS 原型{% endblock %}
+
+{% block content %}
+<article>
+	<h2>{{ item.title }}</h2>
+	<p><span class="tag">{{ item.category.name }}</span> <small class="muted">发布：{{ item.published_at|date:"Y-m-d H:i" }}</small></p>
+	<div>
+		{{ item.content|linebreaks }}
+	</div>
+</article>
+{% endblock %}
